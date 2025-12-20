@@ -1,0 +1,113 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="clean_zigzag_world">
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>4.0 3.0 12.0 0 1.5708 0</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <model name="wall_1_bottom">
+      <static>true</static>
+      <pose>2.5 -1.1 0.5 0 0 0</pose> 
+      <link name="link">
+        <collision name="col"><geometry><box><size>5.0 0.2 1.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>5.0 0.2 1.0</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_1_top">
+      <static>true</static>
+      <pose>1.0 1.1 0.5 0 0 0</pose> 
+      <link name="link">
+        <collision name="col"><geometry><box><size>2.0 0.2 1.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>2.0 0.2 1.0</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_corner_1">
+      <static>true</static>
+      <pose>5.1 0.0 0.5 0 0 0</pose> 
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 2.4 1.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.2 2.4 1.0</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+
+    <model name="wall_vert_left">
+      <static>true</static>
+      <pose>1.9 4.0 0.5 0 0 0</pose> 
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 6.0 1.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.2 6.0 1.0</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_vert_right">
+      <static>true</static>
+      <pose>5.1 2.5 0.5 0 0 0</pose> 
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 3.0 1.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.2 3.0 1.0</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_corner_2">
+      <static>true</static>
+      <pose>3.5 7.1 0.5 0 0 0</pose> 
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.4 0.2 1.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>3.4 0.2 1.0</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+
+    <model name="wall_finish_top">
+      <static>true</static>
+      <pose>8.0 7.1 0.5 0 0 0</pose> 
+      <link name="link">
+        <collision name="col"><geometry><box><size>6.0 0.2 1.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>6.0 0.2 1.0</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_finish_bottom">
+      <static>true</static>
+      <pose>8.0 4.9 0.5 0 0 0</pose> 
+      <link name="link">
+        <collision name="col"><geometry><box><size>6.0 0.2 1.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>6.0 0.2 1.0</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

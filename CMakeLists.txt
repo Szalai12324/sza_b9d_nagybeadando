@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(ros2_cpp_template)
+project(sza_b9d_nagybeadando)
 
 # Default to C++14
 if(NOT CMAKE_CXX_STANDARD)
@@ -14,21 +14,29 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 
 set(ament_dependencies
   rclcpp
   std_msgs
   geometry_msgs
+  sensor_msgs
 )
 
 # add_executable(simple_sub_node src/print_pose.cpp)
 # ament_target_dependencies(simple_sub_node ${ament_dependencies} )
 
-install(DIRECTORY launch
-  DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY 
+  launch 
+  worlds
+  DESTINATION share/${PROJECT_NAME}
+)
+
+add_executable(maze_robot_node src/maze_robot_node.cpp)
+ament_target_dependencies(maze_robot_node rclcpp sensor_msgs geometry_msgs)
 
 install(TARGETS
-# simple_sub_node
+  maze_robot_node
 DESTINATION lib/${PROJECT_NAME})
 
 ament_package()
